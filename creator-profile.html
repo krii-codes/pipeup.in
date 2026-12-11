@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>creator journey — pipeup grow</title>
+<link rel="icon" type="image/png" href="./Public/photos/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lenis@1.1.16/dist/lenis.min.js"></script>
+<script>
+  const lenis=new Lenis({duration:1.1,smoothWheel:true,touchMultiplier:1});
+  function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+  requestAnimationFrame(raf);
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  firebase.initializeApp({
+    apiKey:"AIzaSyBzDfUR-6GOFNfg3Wz1-oUfKNiGe_vq5L4",
+    authDomain:"pipeup-9eeba.firebaseapp.com",
+    projectId:"pipeup-9eeba",
+    storageBucket:"pipeup-9eeba.firebasestorage.app",
+    messagingSenderId:"1097020919727",
+    appId:"1:1097020919727:web:b62b84e1a9d0028426695a"
+  });
+  const db=firebase.firestore();
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --lime:#A8E63D;--lime-light:#C5F26A;--lime-tint:#EAF3DE;--lime-dark:#3B6D11;
+  --ink:#1A1A1A;--white:#FFFFFF;--off-white:#F7FAF4;
+  --border:#E5E7EB;--muted:#6B7280;--muted2:#9CA3AF;
+  --r-sm:8px;--r-md:16px;--r-lg:24px;--r-xl:32px;
+  --spring:cubic-bezier(.22,1,.36,1);
+}
+html{overflow-x:hidden}
+body{font-family:'DM Sans',-apple-system,sans-serif;background:var(--off-white);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* NAV */
+.g-nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;padding:0 clamp(16px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(247,250,244,.92);backdrop-filter:blur(24px);border-bottom:1px solid rgba(0,0,0,.06)}
+.g-nav-logo{font-size:18px;font-weight:600;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+.g-nav-logo em{font-style:normal;color:var(--lime-dark)}
+.g-nav-logo span{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px}
+.g-btn{display:inline-flex;align-items:center;gap:6px;padding:0 18px;height:36px;border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s var(--spring);border:none;white-space:nowrap}
+.g-btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border)}
+.g-btn-ghost:hover{border-color:var(--lime);background:var(--lime-tint);color:var(--lime-dark)}
+.g-btn-lime{background:var(--lime);color:var(--lime-dark);box-shadow:0 2px 12px rgba(168,230,61,.3)}
+.g-btn-lime:hover{background:var(--lime-light);transform:translateY(-1px)}
+
+/* HERO */
+.c-hero{padding:100px clamp(20px,6vw,80px) 60px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:start}
+.c-avatar-wrap{position:relative}
+.c-avatar{width:140px;height:140px;border-radius:var(--r-xl);object-fit:cover;display:block;border:3px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,.1)}
+.c-avatar-ph{width:140px;height:140px;border-radius:var(--r-xl);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;border:3px solid rgba(168,230,61,.3)}
+.c-streak-badge{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--lime);font-size:11px;font-weight:600;padding:4px 12px;border-radius:100px;white-space:nowrap;border:2px solid var(--lime-dark)}
+.c-hero-right{}
+.c-eyebrow{font-size:11px;font-weight:600;color:var(--lime-dark);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.c-eyebrow::before{content:'';width:14px;height:2px;background:var(--lime);border-radius:1px}
+.c-name{font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.05;color:var(--ink);margin-bottom:8px}
+.c-niche{font-size:16px;color:var(--muted);font-weight:300;margin-bottom:20px}
+.c-bio{font-size:14px;color:var(--muted);line-height:1.75;max-width:520px;margin-bottom:24px}
+.c-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.c-ig-btn{display:inline-flex;align-items:center;gap:7px;padding:0 18px;height:38px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;border-radius:var(--r-sm);font-size:13px;font-weight:500;text-decoration:none;transition:all .2s var(--spring)}
+.c-ig-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(220,39,67,.3)}
+.c-quick-stats{display:flex;gap:20px;flex-wrap:wrap}
+.c-qs{display:flex;flex-direction:column;gap:2px}
+.c-qs-num{font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.c-qs-lbl{font-size:11px;color:var(--muted)}
+
+/* SECTIONS */
+.c-section{padding:60px clamp(20px,6vw,80px);max-width:1100px;margin:0 auto}
+.c-section-title{font-size:clamp(20px,2.5vw,28px);font-weight:600;letter-spacing:-.03em;color:var(--ink);margin-bottom:28px}
+.c-section-title em{font-family:'Playfair Display',serif;font-style:italic;color:var(--lime-dark)}
+
+/* BEFORE VS NOW */
+.c-compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c-compare-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;text-align:center;transition:transform .3s var(--spring),box-shadow .3s}
+.c-compare-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.c-compare-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.c-compare-vals{display:flex;align-items:center;justify-content:center;gap:16px}
+.c-compare-before{font-size:20px;font-weight:600;color:var(--muted2);text-decoration:line-through}
+.c-compare-arrow{font-size:18px;color:var(--lime-dark)}
+.c-compare-now{font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.c-compare-gain{font-size:12px;color:#22c55e;font-weight:500;margin-top:6px}
+
+/* TIMELINE */
+.c-timeline{position:relative;padding-left:32px}
+.c-timeline::before{content:'';position:absolute;left:9px;top:8px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--lime),rgba(168,230,61,.1))}
+.c-tl-item{position:relative;padding-bottom:32px;opacity:0;transform:translateX(-12px);transition:opacity .6s var(--spring),transform .6s var(--spring)}
+.c-tl-item.in{opacity:1;transform:translateX(0)}
+.c-tl-dot{position:absolute;left:-28px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--lime);border:3px solid var(--white);box-shadow:0 0 0 2px var(--lime-dark)}
+.c-tl-week{font-size:11px;font-weight:600;color:var(--lime-dark);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.c-tl-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.c-tl-desc{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* SUPPORT WALL */
+.c-support-section{background:var(--ink);padding:60px clamp(20px,6vw,80px)}
+.c-support-inner{max-width:1100px;margin:0 auto}
+.c-support-title{font-size:clamp(20px,2.5vw,28px);font-weight:600;letter-spacing:-.03em;color:var(--white);margin-bottom:8px}
+.c-support-sub{font-size:14px;color:rgba(255,255,255,.45);margin-bottom:36px}
+.c-reaction-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.c-reaction-btn{display:flex;align-items:center;gap:9px;padding:12px 22px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:var(--r-lg);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:rgba(255,255,255,.8);transition:all .2s var(--spring);position:relative;overflow:hidden}
+.c-reaction-btn::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.06);transform:translateX(-110%) skewX(-8deg);transition:transform .35s var(--spring)}
+.c-reaction-btn:hover::before{transform:translateX(110%) skewX(-8deg)}
+.c-reaction-btn:hover{border-color:rgba(168,230,61,.4);background:rgba(168,230,61,.08);color:var(--white);transform:translateY(-2px)}
+.c-reaction-btn.voted{border-color:rgba(168,230,61,.5);background:rgba(168,230,61,.12);color:var(--lime)}
+.c-reaction-btn.voted:hover{transform:none;cursor:default}
+.c-reaction-emoji{font-size:20px;line-height:1}
+.c-reaction-count{font-size:16px;font-weight:700;min-width:20px}
+.c-reaction-lbl{font-size:12px;color:rgba(255,255,255,.5)}
+.c-reaction-btn.voted .c-reaction-lbl{color:var(--lime-dark)}
+
+/* SUPPORT FEED */
+.c-support-feed-title{font-size:13px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.c-support-feed{display:flex;flex-wrap:wrap;gap:10px}
+.c-support-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:100px;padding:6px 14px;font-size:12px;color:rgba(255,255,255,.65);animation:popIn .4s var(--spring) both}
+.c-support-pill .sp-emoji{font-size:14px}
+.c-support-pill .sp-name{font-weight:500;color:rgba(255,255,255,.8)}
+@keyframes popIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* NAME PROMPT */
+.c-name-prompt{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.c-name-input{flex:1;min-width:180px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.15);border-radius:var(--r-md);padding:10px 16px;outline:none;color:rgba(255,255,255,.85);transition:border-color .2s}
+.c-name-input::placeholder{color:rgba(255,255,255,.3)}
+.c-name-input:focus{border-color:rgba(168,230,61,.5)}
+
+/* BACK LINK */
+.c-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s;margin-bottom:0}
+.c-back:hover{color:var(--lime-dark)}
+
+/* CHART */
+.c-chart-wrap{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px}
+.c-chart-container{position:relative;height:200px;width:100%}
+.c-chart-container canvas{position:absolute;top:0;left:0;width:100%!important;height:100%!important}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--spring),transform .7s var(--spring)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .c-hero{grid-template-columns:1fr;gap:28px;padding-top:90px}
+  .c-compare-grid{grid-template-columns:1fr}
+  .c-reaction-row{gap:10px}
+  .c-reaction-btn{padding:10px 14px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<nav class="g-nav">
+  <a href="pipeup-grow.html" class="g-nav-logo">pipe<em>up</em> <span>grow</span></a>
+  <div style="display:flex;gap:10px">
+    <a href="pipeup-grow.html" class="g-btn g-btn-ghost">← all creators</a>
+    <a href="#support" class="g-btn g-btn-lime">support this creator</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background:var(--off-white)">
+  <div style="max-width:1100px;margin:0 auto;padding:80px clamp(20px,6vw,80px) 20px">
+    <a href="pipeup-grow.html" class="c-back">← back to all creators</a>
+  </div>
+  <div class="c-hero" id="creatorHero">
+    <div style="text-align:center;padding:40px;color:var(--muted);font-size:14px;grid-column:1/-1">loading creator...</div>
+  </div>
+</section>
+
+<!-- BEFORE VS NOW -->
+<section class="c-section reveal" id="compareSection" style="display:none">
+  <div class="c-section-title">before pipeup grow → <em>now</em></div>
+  <div class="c-compare-grid" id="compareGrid"></div>
+</section>
+
+<!-- GROWTH CHART -->
+<section class="c-section reveal" id="chartSection" style="display:none;background:var(--white);max-width:100%;padding:60px clamp(20px,6vw,80px)">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="c-section-title">follower <em>growth chart</em></div>
+    <div class="c-chart-wrap">
+      <div class="c-chart-container"><canvas id="creatorChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="c-section reveal" id="timelineSection" style="display:none">
+  <div class="c-section-title">their <em>journey</em></div>
+  <div class="c-timeline" id="timeline"></div>
+</section>
+
+<!-- SUPPORT WALL -->
+<section class="c-support-section" id="support">
+  <div class="c-support-inner">
+    <div class="c-support-title">show your <span style="color:var(--lime)">support</span> 🙌</div>
+    <p class="c-support-sub">no account needed. just pick your reaction and leave your name.</p>
+
+    <!-- name input -->
+    <div class="c-name-prompt">
+      <input type="text" class="c-name-input" id="supporterName" placeholder="your name (optional)" maxlength="30">
+    </div>
+
+    <!-- reaction buttons -->
+    <div class="c-reaction-row" id="reactionRow">
+      <button class="c-reaction-btn" data-reaction="heart" onclick="vote('heart')">
+        <span class="c-reaction-emoji">❤️</span>
+        <div><div class="c-reaction-count" id="count-heart">0</div><div class="c-reaction-lbl">love</div></div>
+      </button>
+      <button class="c-reaction-btn" data-reaction="fire" onclick="vote('fire')">
+        <span class="c-reaction-emoji">🔥</span>
+        <div><div class="c-reaction-count" id="count-fire">0</div><div class="c-reaction-lbl">on fire</div></div>
+      </button>
+      <button class="c-reaction-btn" data-reaction="clap" onclick="vote('clap')">
+        <span class="c-reaction-emoji">👏</span>
+        <div><div class="c-reaction-count" id="count-clap">0</div><div class="c-reaction-lbl">applaud</div></div>
+      </button>
+      <button class="c-reaction-btn" data-reaction="rocket" onclick="vote('rocket')">
+        <span class="c-reaction-emoji">🚀</span>
+        <div><div class="c-reaction-count" id="count-rocket">0</div><div class="c-reaction-lbl">rocket</div></div>
+      </button>
+    </div>
+
+    <!-- feed -->
+    <div class="c-support-feed-title" id="feedTitle" style="display:none">recent supporters</div>
+    <div class="c-support-feed" id="supportFeed"></div>
+  </div>
+</section>
+
+<footer style="padding:32px clamp(20px,5vw,64px);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+  <a href="index.html" style="font-size:16px;font-weight:600;letter-spacing:-.04em;color:var(--ink);text-decoration:none">pipe<em style="font-style:normal;color:var(--lime-dark)">up</em></a>
+  <a href="pipeup-grow.html" style="font-size:13px;color:var(--muted);text-decoration:none">← back to grow</a>
+  <span style="font-size:12px;color:var(--muted2)">© 2026 pipeup grow</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+/* ── PLACEHOLDER CREATORS ── */
+const PLACEHOLDER_CREATORS = [];
+
+const WEEKS=['wk 1','wk 2','wk 3','wk 4','wk 5','wk 6','wk 7','wk 8'];
+function fmt(n){if(!n)return'0';if(n>=100000)return(n/100000).toFixed(1)+'L';if(n>=1000)return(n/1000).toFixed(1)+'K';return n.toString();}
+
+/* ── GET SLUG FROM URL ── */
+const params=new URLSearchParams(window.location.search);
+const slug=params.get('slug')||'';
+let CREATOR=null;
+
+/* ── LOAD CREATOR ── */
+async function loadCreator(){
+  // try firebase first
+  try{
+    const snap=await db.collection('grow_creators').where('slug','==',slug).limit(1).get();
+    if(!snap.empty) CREATOR={id:snap.docs[0].id,...snap.docs[0].data()};
+  }catch(e){console.log('Firebase:',e);}
+
+  // fallback to placeholder
+  if(!CREATOR){
+    CREATOR=PLACEHOLDER_CREATORS.find(c=>c.slug===slug||c.name.toLowerCase().replace(/\s/g,'-')===slug);
+  }
+
+  if(!CREATOR){
+    document.getElementById('creatorHero').innerHTML=`
+      <div style="grid-column:1/-1;text-align:center;padding:60px 20px">
+        <div style="font-size:48px;margin-bottom:16px">🤔</div>
+        <h2 style="font-size:24px;font-weight:600;margin-bottom:10px">creator not found</h2>
+        <p style="color:var(--muted);margin-bottom:24px">this creator doesn't exist yet or the link is wrong.</p>
+        <a href="pipeup-grow.html" class="g-btn g-btn-lime" style="display:inline-flex">← back to all creators</a>
+      </div>`;
+    return;
+  }
+
+  document.title=`${CREATOR.name} — pipeup grow`;
+  renderHero();
+  renderCompare();
+  renderChart();
+  renderTimeline();
+  loadSupport();
+}
+
+/* ── RENDER HERO ── */
+function renderHero(){
+  const gained=(CREATOR.followers||0)-(CREATOR.followersBefore||0);
+  const igUrl=CREATOR.ig?(CREATOR.ig.startsWith('http')?CREATOR.ig:`https://instagram.com/${CREATOR.ig.replace('@','')}`):null;
+  document.getElementById('creatorHero').innerHTML=`
+    <div class="c-avatar-wrap">
+      ${CREATOR.photoUrl
+        ?`<img src="${CREATOR.photoUrl}" alt="${CREATOR.name}" class="c-avatar">`
+        :`<div class="c-avatar-ph" style="background:${CREATOR.color||'#A8E63D'}22;color:${CREATOR.color||'#A8E63D'}">${CREATOR.initial||CREATOR.name[0]}</div>`}
+      <div class="c-streak-badge">🔥 ${CREATOR.streak||0} day streak</div>
+    </div>
+    <div class="c-hero-right">
+      <div class="c-eyebrow">batch 01 · ${CREATOR.niche}</div>
+      <h1 class="c-name">${CREATOR.name}</h1>
+      <p class="c-niche">${CREATOR.bio||''}</p>
+      <div class="c-hero-actions">
+        ${igUrl?`<a href="${igUrl}" target="_blank" rel="noopener" class="c-ig-btn">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="white"/></svg>
+          instagram
+        </a>`:''}
+        <a href="#support" class="g-btn g-btn-lime">❤️ support</a>
+      </div>
+      <div class="c-quick-stats">
+        <div class="c-qs"><div class="c-qs-num">${fmt(CREATOR.followers||0)}</div><div class="c-qs-lbl">followers now</div></div>
+        <div class="c-qs"><div class="c-qs-num" style="color:#22c55e">+${fmt(gained)}</div><div class="c-qs-lbl">followers gained</div></div>
+        <div class="c-qs"><div class="c-qs-num">${fmt(CREATOR.avg_views||0)}</div><div class="c-qs-lbl">avg views</div></div>
+        <div class="c-qs"><div class="c-qs-num">${CREATOR.brand_deals||0}</div><div class="c-qs-lbl">brand deals</div></div>
+      </div>
+    </div>`;
+}
+
+/* ── RENDER COMPARE ── */
+function renderCompare(){
+  const sec=document.getElementById('compareSection');
+  const grid=document.getElementById('compareGrid');
+  const gained=(CREATOR.followers||0)-(CREATOR.followersBefore||0);
+  const viewsGained=(CREATOR.avg_views||0)-(CREATOR.avg_views_before||0);
+  sec.style.display='block';
+  grid.innerHTML=[
+    {label:'followers',before:fmt(CREATOR.followersBefore||0),now:fmt(CREATOR.followers||0),gain:`+${fmt(gained)} gained`},
+    {label:'avg views per post',before:fmt(CREATOR.avg_views_before||0),now:fmt(CREATOR.avg_views||0),gain:`+${fmt(viewsGained)} views`},
+    {label:'brand deals',before:'0',now:String(CREATOR.brand_deals||0),gain:`${CREATOR.brand_deals||0} deals completed`},
+  ].map(r=>`
+    <div class="c-compare-card">
+      <div class="c-compare-label">${r.label}</div>
+      <div class="c-compare-vals">
+        <div class="c-compare-before">${r.before}</div>
+        <div class="c-compare-arrow">→</div>
+        <div class="c-compare-now">${r.now}</div>
+      </div>
+      <div class="c-compare-gain">${r.gain}</div>
+    </div>`).join('');
+}
+
+/* ── RENDER CHART ── */
+function renderChart(){
+  const sec=document.getElementById('chartSection');
+  sec.style.display='block';
+  const data=CREATOR.weeklyData||WEEKS.map((_,w)=>Math.round((CREATOR.followersBefore||0)+((CREATOR.followers-(CREATOR.followersBefore||0))/(WEEKS.length-1))*w));
+  const canvas=document.getElementById('creatorChart');
+  new Chart(canvas,{
+    type:'line',
+    data:{labels:WEEKS,datasets:[{
+      label:'followers',data,
+      borderColor:CREATOR.color||'#A8E63D',
+      backgroundColor:(CREATOR.color||'#A8E63D')+'20',
+      borderWidth:2.5,fill:true,tension:0.45,
+      pointRadius:4,pointHoverRadius:6,
+      pointBackgroundColor:CREATOR.color||'#A8E63D',
+    }]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      events:['mousemove','mouseout','click','touchstart','touchmove'],
+      plugins:{legend:{display:false},tooltip:{
+        backgroundColor:'#1A1A1A',titleColor:'#fff',bodyColor:'rgba(255,255,255,.7)',
+        cornerRadius:10,padding:12,
+        callbacks:{label:ctx=>` ${fmt(ctx.parsed.y)} followers`}
+      }},
+      scales:{
+        x:{grid:{color:'rgba(0,0,0,.05)'},ticks:{color:'#6B7280',font:{size:11}}},
+        y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{color:'#6B7280',font:{size:11},callback:v=>fmt(v)}}
+      }
+    }
+  });
+}
+
+/* ── RENDER TIMELINE ── */
+function renderTimeline(){
+  const sec=document.getElementById('timelineSection');
+  const tl=document.getElementById('timeline');
+  if(!CREATOR.timeline||!CREATOR.timeline.length) return;
+  sec.style.display='block';
+  tl.innerHTML=CREATOR.timeline.map(t=>`
+    <div class="c-tl-item">
+      <div class="c-tl-dot"></div>
+      <div class="c-tl-week">${t.week}</div>
+      <div class="c-tl-title">${t.title}</div>
+      <div class="c-tl-desc">${t.desc||''}</div>
+    </div>`).join('');
+  // animate timeline items
+  const tlObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');tlObs.unobserve(e.target);}});
+  },{threshold:0.1});
+  document.querySelectorAll('.c-tl-item').forEach((el,i)=>{
+    el.style.transitionDelay=`${i*0.08}s`;
+    tlObs.observe(el);
+  });
+}
+
+/* ── SUPPORT / VOTING ── */
+// store voted reaction in localStorage per creator
+const VOTED_KEY=`pipeup_voted_${slug}`;
+const VOTER_KEY=`pipeup_voter_name`;
+
+function getVoted(){try{return localStorage.getItem(VOTED_KEY)||null;}catch{return null;}}
+function setVoted(r){try{localStorage.setItem(VOTED_KEY,r);}catch{}}
+function getVoterName(){try{return localStorage.getItem(VOTER_KEY)||'';}catch{return '';}}
+function setVoterName(n){try{localStorage.setItem(VOTER_KEY,n);}catch{}}
+
+// restore saved name
+window.addEventListener('DOMContentLoaded',()=>{
+  const saved=getVoterName();
+  if(saved) document.getElementById('supporterName').value=saved;
+  const voted=getVoted();
+  if(voted){
+    document.querySelectorAll('.c-reaction-btn').forEach(b=>{
+      if(b.dataset.reaction===voted){b.classList.add('voted');b.onclick=null;}
+    });
+  }
+});
+
+async function vote(reaction){
+  if(getVoted()) return; // already voted
+  const nameEl=document.getElementById('supporterName');
+  const name=(nameEl.value.trim()||'anonymous');
+  setVoterName(name);
+
+  // mark voted immediately (optimistic)
+  setVoted(reaction);
+  document.querySelectorAll('.c-reaction-btn').forEach(b=>{
+    if(b.dataset.reaction===reaction){b.classList.add('voted');b.onclick=null;}
+  });
+
+  // save to firebase
+  try{
+    const creatorId=CREATOR.id||slug;
+    await db.collection('grow_support').add({
+      creatorSlug:slug,
+      creatorId,
+      reaction,
+      name,
+      votedAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    // update counts
+    const countRef=db.collection('grow_support_counts').doc(`${slug}_${reaction}`);
+    await countRef.set({count:firebase.firestore.FieldValue.increment(1),reaction,creatorSlug:slug},{merge:true});
+  }catch(e){console.log('Vote error:',e);}
+
+  // add to feed immediately
+  addToFeed(name,reaction);
+}
+
+function addToFeed(name,reaction){
+  const emojiMap={heart:'❤️',fire:'🔥',clap:'👏',rocket:'🚀'};
+  const feed=document.getElementById('supportFeed');
+  const title=document.getElementById('feedTitle');
+  title.style.display='block';
+  const pill=document.createElement('div');
+  pill.className='c-support-pill';
+  pill.innerHTML=`<span class="sp-emoji">${emojiMap[reaction]||'❤️'}</span><span class="sp-name">${name}</span>`;
+  feed.prepend(pill);
+}
+
+async function loadSupport(){
+  // load counts
+  try{
+    const reactions=['heart','fire','clap','rocket'];
+    for(const r of reactions){
+      const doc=await db.collection('grow_support_counts').doc(`${slug}_${r}`).get();
+      if(doc.exists){
+        const count=doc.data().count||0;
+        const el=document.getElementById(`count-${r}`);
+        if(el) el.textContent=count;
+      }
+    }
+  }catch(e){console.log('Counts error:',e);}
+
+  // load recent supporters
+  try{
+    const snap=await db.collection('grow_support')
+      .where('creatorSlug','==',slug)
+      .orderBy('votedAt','desc')
+      .limit(20)
+      .get();
+    if(!snap.empty){
+      const emojiMap={heart:'❤️',fire:'🔥',clap:'👏',rocket:'🚀'};
+      const feed=document.getElementById('supportFeed');
+      const title=document.getElementById('feedTitle');
+      title.style.display='block';
+      feed.innerHTML=snap.docs.map((d,i)=>{
+        const data=d.data();
+        return `<div class="c-support-pill" style="animation-delay:${i*0.05}s">
+          <span class="sp-emoji">${emojiMap[data.reaction]||'❤️'}</span>
+          <span class="sp-name">${data.name||'anonymous'}</span>
+        </div>`;
+      }).join('');
+    }
+  }catch(e){console.log('Feed error:',e);}
+
+  // realtime counts update
+  try{
+    const reactions=['heart','fire','clap','rocket'];
+    reactions.forEach(r=>{
+      db.collection('grow_support_counts').doc(`${slug}_${r}`).onSnapshot(doc=>{
+        if(doc.exists){
+          const el=document.getElementById(`count-${r}`);
+          if(el) el.textContent=doc.data().count||0;
+        }
+      });
+    });
+  }catch(e){}
+}
+
+/* ── REVEAL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ── INIT ── */
+loadCreator();
+</script>
+</body>
+</html>
